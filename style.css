@@ -1,0 +1,352 @@
+@charset "UTF-8";
+
+/* =========================================================================
+   AESTHETIC PORTFOLIO THEME
+   Feminine, Pastel, Soft, Clean, Elegant Canva Style
+========================================================================= */
+
+:root {
+    /* Palet Warna Pastel & Cream */
+    --bg-cream: #FDFBF7;
+    /* Background utama yang sangat soft/cream */
+    --card-pink: #FFF0F5;
+    /* Lavender Blush / Sangat light pink untuk card */
+    --primary-pink: #F4C2C2;
+    /* Baby pink lembut */
+    --accent-rose: #D8A7B1;
+    /* Rose pink agak gelap untuk aksen / hover */
+    --text-dark: #5C4D4D;
+    /* Coklat keabuan lembut untuk teks (tidak hitam pekat) */
+    --text-muted: #8E7A7A;
+    /* Warna abu-abu kecoklatan untuk bio/subjudul */
+    --white: #FFFFFF;
+
+    /* Font */
+    --font-heading: 'Great Vibes', cursive;
+    --font-body: 'Playfair Display', serif;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-body);
+    background-color: var(--bg-cream);
+    color: var(--text-dark);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    /* Soft gradient pada background dipadukan dengan tekstur kertas halus menggunakan url pattern */
+    background-image: linear-gradient(135deg, rgba(253, 251, 247, 0.9) 0%, rgba(255, 240, 245, 0.4) 100%), url('https://www.transparenttextures.com/patterns/rice-paper-2.png');
+    background-size: cover;
+    background-attachment: fixed;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* --- Decorative Background Shapes (Sparkles / Blobs) --- */
+body::before,
+body::after {
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(60px);
+    z-index: -1;
+    opacity: 0.5;
+}
+
+body::before {
+    width: 300px;
+    height: 300px;
+    background: #FFD1DC;
+    /* Pastel pink blob */
+    top: -50px;
+    left: -50px;
+}
+
+body::after {
+    width: 250px;
+    height: 250px;
+    background: #FFFACD;
+    /* Soft yellow/cream blob */
+    bottom: -50px;
+    right: -50px;
+}
+
+/* =========================================================================
+   CARD CONTAINER (Scrapbook / Canva Slide Feel)
+========================================================================= */
+.card {
+    background-color: var(--white);
+    border-radius: 30px;
+    /* Border radius besar agar sangat soft */
+    padding: 45px 40px;
+    width: 90%;
+    max-width: 800px;
+    /* Memanjang horizontal */
+
+    /* Layout horizontal memanjang */
+    display: flex;
+    flex-wrap: wrap;
+    /* Supaya turun baris jika layar sempit */
+    align-items: center;
+    justify-content: center;
+    text-align: left;
+    /* Teks default rata kiri untuk horizontal */
+    gap: 40px;
+
+    /* Soft shadow ala aesthetic Canva */
+    box-shadow: 0 15px 35px rgba(216, 167, 177, 0.15), 0 5px 15px rgba(0, 0, 0, 0.03);
+    border: 1px solid rgba(244, 194, 194, 0.3);
+    /* Border tipis pink */
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+    /* Sedikit tint pink pastel di dalam card */
+    background-image: linear-gradient(to bottom right, #FFFFFF, var(--card-pink));
+}
+
+.card:hover {
+    transform: translateY(-5px) scale(1.01);
+}
+
+/* Sticker aesthetic dekoratif absolute di pojok kartu */
+.card::after {
+    content: '✨';
+    position: absolute;
+    top: 20px;
+    right: 25px;
+    font-size: 1.5rem;
+    opacity: 0.7;
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-5px);
+    }
+}
+
+/* =========================================================================
+   HEADER (Profile Picture Frame)
+========================================================================= */
+header {
+    flex: 0 0 auto;
+    position: relative;
+}
+
+/* Frame Polaroid / Aesthetic */
+.profile-img {
+    width: 180px;
+    height: 180px;
+    object-fit: cover;
+    margin-bottom: 0;
+
+    /* Bentuk frame aesthetic (mirip flower/squircle lembut) */
+    border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+    border: 6px solid var(--white);
+
+    /* Soft shadow pada frame */
+    box-shadow: 0 10px 20px rgba(216, 167, 177, 0.3);
+    transition: all 0.5s ease;
+    background-color: var(--primary-pink);
+    /* Fallback background */
+}
+
+/* Animasi morphing border radius saat hover */
+.profile-img:hover {
+    border-radius: 50%;
+    transform: scale(1.03) rotate(2deg);
+    box-shadow: 0 15px 25px rgba(216, 167, 177, 0.4);
+}
+
+/* =========================================================================
+   MAIN CONTENT
+========================================================================= */
+main {
+    flex: 1 1 350px;
+    /* Bagian konten mengambil sisa ruang */
+    position: relative;
+}
+
+.decorative-ribbon {
+    font-size: 1.8rem;
+    margin-bottom: -15px;
+    /* Menarik ribbon ke atas agar dekat dengan nama */
+    opacity: 0.8;
+}
+
+main h1 {
+    margin: 5px 0 10px 0;
+    font-family: var(--font-heading);
+    font-size: 3rem;
+    /* Judul kaligrafi besar nan elegan */
+    font-weight: 400;
+    color: var(--accent-rose);
+    letter-spacing: 1px;
+}
+
+main .role {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    font-style: italic;
+    font-weight: 500;
+    display: block;
+    margin-bottom: 20px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+main .bio {
+    color: var(--text-dark);
+    font-size: 1.05rem;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+/* =========================================================================
+   BUTTON STYLES (Rounded Pill, Pastel)
+========================================================================= */
+.nav-btn,
+.link-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--primary-pink);
+    color: var(--white);
+    text-decoration: none;
+    padding: 14px 35px;
+    border-radius: 50px;
+    /* Rounded pill modern */
+    font-weight: 500;
+    font-family: var(--font-body);
+    font-size: 1.05rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 20px rgba(244, 194, 194, 0.6);
+    border: 2px solid transparent;
+}
+
+.nav-btn:hover {
+    background-color: var(--accent-rose);
+    box-shadow: 0 10px 25px rgba(216, 167, 177, 0.7);
+    transform: translateY(-3px);
+}
+
+/* --- Styling Khusus untuk Links.html --- */
+.links-container {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 10px;
+    margin-bottom: 20px;
+}
+
+.link-btn {
+    width: 100%;
+    /* Lebar penuh di mode vertikal */
+    box-sizing: border-box;
+    background-color: var(--white);
+    color: var(--text-dark);
+    border: 1px solid var(--primary-pink);
+    box-shadow: 0 4px 15px rgba(244, 194, 194, 0.2);
+}
+
+.link-btn .icon {
+    margin-right: 12px;
+    font-size: 1.3rem;
+}
+
+/* Efek Hover untuk Tombol Link (Lebih soft) */
+.link-btn:hover {
+    background-color: var(--card-pink);
+    border-color: var(--accent-rose);
+    color: var(--accent-rose);
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 8px 20px rgba(216, 167, 177, 0.3);
+}
+
+/* Override gaya hover sosmed agar tetap Aesthetic Pastel */
+.link-btn.whatsapp:hover {
+    background-color: #E8F5E9;
+    /* Soft pastel green */
+    border-color: #81C784;
+    color: #388E3C;
+}
+
+.link-btn.instagram:hover {
+    background-color: #FCE4EC;
+    /* Soft pastel pink */
+    border-color: #F06292;
+    color: #D81B60;
+}
+
+.link-btn.github:hover {
+    background-color: #F5F5F5;
+    /* Soft grey */
+    border-color: #BDBDBD;
+    color: #424242;
+}
+
+.link-btn.back-home {
+    background-color: var(--primary-pink);
+    color: var(--white);
+    border: none;
+    margin-top: 10px;
+}
+
+.link-btn.back-home:hover {
+    background-color: var(--accent-rose);
+    color: var(--white);
+}
+
+/* =========================================================================
+   FOOTER
+========================================================================= */
+footer {
+    flex: 1 1 100%;
+    text-align: center;
+    margin-top: 10px;
+    font-size: 0.9rem;
+    font-style: italic;
+    color: var(--text-muted);
+    border-top: 1px dashed rgba(216, 167, 177, 0.5);
+    /* Garis putus-putus ala jilid scrapbook */
+    padding-top: 25px;
+}
+
+/* =========================================================================
+   RESPONSIVE (Mobile/Small Screens)
+========================================================================= */
+@media (max-width: 768px) {
+    .card {
+        padding: 40px 30px;
+        flex-direction: column;
+        text-align: center;
+        gap: 25px;
+    }
+
+    header .profile-img {
+        width: 140px;
+        height: 140px;
+        margin-bottom: 5px;
+    }
+
+    main h1 {
+        font-size: 2.5rem;
+    }
+
+    .decorative-ribbon {
+        margin-bottom: 5px;
+    }
+
+    body::before,
+    body::after {
+        display: none;
+        /* Sembunyikan latar belakang ekstra di mobile agar clean */
+    }
+}
